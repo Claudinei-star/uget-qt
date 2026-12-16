@@ -194,7 +194,16 @@ class Aria2Backend(QObject):
 
     @pyqtSlot(str)
     def abrirPasta(self, pasta):
-        if os.path.exists(pasta): os.startfile(pasta) if os.name == "nt" else subprocess.Popen(["xdg-open", pasta])
+        if pasta and not os.path.isabs(pasta):
+            pasta = os.path.join(self.base_home, pasta)
+        if not pasta or not os.path.exists(pasta):
+            pasta = os.path.join(self.base_home, "Downloads")
+        if os.name == "nt":
+            os.startfile(pasta)
+        elif shutil.which("dde-file-manager"):
+            subprocess.Popen(["dde-file-manager", pasta], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            subprocess.Popen(["xdg-open", pasta], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     def fmt_bytes(self, b):
         b = int(b or 0)
@@ -315,11 +324,11 @@ class Aria2Backend(QObject):
     def load_categorias(self):
         cat_file = os.path.join(self.config_dir, "categorias.json")
         padrao = {
-            "Downloads": {"pasta": "Downloads", "exts": ".zip, .rar, .7z, .tar, .gz, .iso, .deb, .exe", "conexoes": 8},
-            "Documents": {"pasta": "Documents", "exts": ".pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .odt, .txt, .epub", "conexoes": 8},
-            "Videos":    {"pasta": "Videos", "exts": ".mp4, .mkv, .avi, .mov, .wmv, .webm", "conexoes": 8},
-            "Music":     {"pasta": "Music", "exts": ".mp3, .flac, .wav, .ogg, .m4a, .aac", "conexoes": 8},
-            "Pictures":  {"pasta": "Pictures", "exts": ".jpg, .jpeg, .png, .gif, .webp, .svg", "conexoes": 8}
+            "Downloads": {"pasta": os.path.join(self.base_home, "Downloads"), "exts": ".zip, .rar, .7z, .tar, .gz, .iso, .deb, .exe", "conexoes": 8},
+            "Documents": {"pasta": os.path.join(self.base_home, "Documents"), "exts": ".pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .odt, .txt, .epub", "conexoes": 8},
+            "Videos":    {"pasta": os.path.join(self.base_home, "Videos"), "exts": ".mp4, .mkv, .avi, .mov, .wmv, .webm", "conexoes": 8},
+            "Music":     {"pasta": os.path.join(self.base_home, "Music"), "exts": ".mp3, .flac, .wav, .ogg, .m4a, .aac", "conexoes": 8},
+            "Pictures":  {"pasta": os.path.join(self.base_home, "Pictures"), "exts": ".jpg, .jpeg, .png, .gif, .webp, .svg", "conexoes": 8}
         }
         if os.path.exists(cat_file):
             try: padrao.update(json.load(open(cat_file, encoding="utf-8")))

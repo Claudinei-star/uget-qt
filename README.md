@@ -1,5 +1,14 @@
 # uGet Qt 1.0
 
+[![Download v1.0.0](https://img.shields.io/badge/Download-v1.0.0-2ea44f?style=for-the-badge&logo=github)](https://https://github.com/releases/latest)
+[![Linux DEB](https://img.shields.io/badge/Linux-Debian%20%2F%20Deepin%20%2F%20KDE-A81D33?style=for-the-badge&logo=debian&logoColor=white)](https://https://github.com/releases/latest)
+[![Windows x64](https://img.shields.io/badge/Windows-64--bit%20Portable-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://https://github.com/releases/latest)
+[![Languages](https://img.shields.io/badge/Languages-18%20Idiomas-blueviolet?style=for-the-badge)](https://https://github.com/tree/main/locales)
+[![License GPLv2+](https://img.shields.io/badge/License-GPL%20v2%2B-blue?style=for-the-badge)](https://https://github.com/blob/main/LICENSE)
+
+---
+
+
 **uGet Qt** é um port moderno e multiplataforma do clássico gerenciador de downloads **uGet**, reescrito com interface nativa em **Qt6 / QML** e alimentado pelo motor de alta velocidade **aria2**.
 
 Projetado para integrar-se perfeitamente a ambientes desktop modernos (como **KDE Plasma**, **Deepin Desktop Environment** e **Windows 10/11**), o uGet Qt adapta automaticamente sua paleta de cores e translucidez ao tema claro ou escuro do sistema operacional.
