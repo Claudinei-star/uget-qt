@@ -139,14 +139,14 @@ class Aria2Backend(QObject):
             qs = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
             dn = (qs.get("dn", [""])[0] + " " + nome_arquivo).lower()
             if any(k in dn for k in ("flac", "mp3", "320kbps", "album", "discography", "discografia", "wav", "ogg")):
-                return "Music", os.path.join(self.base_home, "Music")
+                return "Music", "Music"
             if any(k in dn for k in ("1080p", "720p", "2160p", "4k", "x264", "x265", "hevc", "bluray", "web-dl", "mp4", "mkv", "dublado", "legendado")):
-                return "Videos", os.path.join(self.base_home, "Videos")
+                return "Videos", "Videos"
         alvo = nome_arquivo or urllib.parse.urlparse(url).path
         ext = os.path.splitext(alvo)[1].lower()
         for cat, exts in EXTENSOES.items():
             if ext in exts: return cat, os.path.join(self.base_home, cat)
-        return "Downloads", os.path.join(self.base_home, "Downloads")
+        return "Downloads", "Downloads"
 
     @pyqtSlot(str, str, str)
     def adicionarDownload(self, url, categoria="Automático", nome_custom=""):
@@ -315,11 +315,11 @@ class Aria2Backend(QObject):
     def load_categorias(self):
         cat_file = os.path.join(self.config_dir, "categorias.json")
         padrao = {
-            "Downloads": {"pasta": os.path.join(self.base_home, "Downloads"), "exts": ".zip, .rar, .7z, .tar, .gz, .iso, .deb, .exe", "conexoes": 8},
-            "Documents": {"pasta": os.path.join(self.base_home, "Documents"), "exts": ".pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .odt, .txt, .epub", "conexoes": 8},
-            "Videos":    {"pasta": os.path.join(self.base_home, "Videos"), "exts": ".mp4, .mkv, .avi, .mov, .wmv, .webm", "conexoes": 8},
-            "Music":     {"pasta": os.path.join(self.base_home, "Music"), "exts": ".mp3, .flac, .wav, .ogg, .m4a, .aac", "conexoes": 8},
-            "Pictures":  {"pasta": os.path.join(self.base_home, "Pictures"), "exts": ".jpg, .jpeg, .png, .gif, .webp, .svg", "conexoes": 8}
+            "Downloads": {"pasta": "Downloads", "exts": ".zip, .rar, .7z, .tar, .gz, .iso, .deb, .exe", "conexoes": 8},
+            "Documents": {"pasta": "Documents", "exts": ".pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .odt, .txt, .epub", "conexoes": 8},
+            "Videos":    {"pasta": "Videos", "exts": ".mp4, .mkv, .avi, .mov, .wmv, .webm", "conexoes": 8},
+            "Music":     {"pasta": "Music", "exts": ".mp3, .flac, .wav, .ogg, .m4a, .aac", "conexoes": 8},
+            "Pictures":  {"pasta": "Pictures", "exts": ".jpg, .jpeg, .png, .gif, .webp, .svg", "conexoes": 8}
         }
         if os.path.exists(cat_file):
             try: padrao.update(json.load(open(cat_file, encoding="utf-8")))
