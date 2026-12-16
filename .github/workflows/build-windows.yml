@@ -20,7 +20,8 @@ jobs:
           pip install PyQt6 pyinstaller
       - name: Download aria2c for Windows
         run: |
-          Invoke-WebRequest -Uri "https://github.com" -OutFile "aria2.zip"
+          $url = "https://github.com"
+          Invoke-WebRequest -Uri $url -OutFile "aria2.zip"
           Expand-Archive -Path "aria2.zip" -DestinationPath "aria2_tmp"
           Copy-Item "aria2_tmp\*\aria2c.exe" -Destination "."
       - name: Build uGet-Qt.exe
