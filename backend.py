@@ -194,7 +194,7 @@ class Aria2Backend(QObject):
 
     @pyqtSlot(str)
     def abrirPasta(self, pasta):
-        if os.path.exists(pasta): subprocess.Popen(["xdg-open", pasta])
+        if os.path.exists(pasta): os.startfile(pasta) if os.name == "nt" else subprocess.Popen(["xdg-open", pasta])
 
     def fmt_bytes(self, b):
         b = int(b or 0)
@@ -282,9 +282,9 @@ class Aria2Backend(QObject):
     def abrirArquivo(self, pasta, nome):
         caminho = os.path.join(pasta, nome)
         if os.path.exists(caminho):
-            subprocess.Popen(["xdg-open", caminho])
+            os.startfile(caminho) if os.name == "nt" else subprocess.Popen(["xdg-open", caminho])
         elif os.path.exists(pasta):
-            subprocess.Popen(["xdg-open", pasta])
+            os.startfile(pasta) if os.name == "nt" else subprocess.Popen(["xdg-open", pasta])
 
     @pyqtSlot(str, str, str, str, str, int, str, bool, str, str)
     def adicionarDownloadDetalhado(self, url, categoria, nome_custom, pasta_custom, referer, conexoes, limite_vel, iniciar_pausado, usuario, senha):
