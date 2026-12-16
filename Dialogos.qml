@@ -21,8 +21,8 @@ Item {
     }
 
     function atualizarPastaPreview(cat) {
-        if (cat === "Automático") campoPasta.text = "/home/Claudinei/Downloads (Auto)"
-        else campoPasta.text = "/home/Claudinei/" + cat
+        if (cat === "Automático") campoPasta.text = "Pasta Automática (Downloads / Videos / Music...)"
+        else campoPasta.text = backend.obterPropCategoria(cat).pasta
     }
 
     function abrirPropCat(cat) { var alvo = (cat && cat !== "Todas") ? cat : "Downloads"; var p = backend.obterPropCategoria(alvo); catEditando = alvo; campoPastaCat.text = p.pasta; campoExtsCat.text = p.exts; spinConexCat.value = p.conexoes; dialogoPropCat.open() }
@@ -111,7 +111,7 @@ Item {
                         Label { text: "Arquivo:" }
                         TextField { id: campoNome; Layout.fillWidth: true; placeholderText: "Automático (detecta do servidor)" }
                         Label { text: "Pasta:" }
-                        TextField { id: campoPasta; Layout.fillWidth: true; text: "/home/Claudinei/Downloads (Auto)" }
+                        TextField { id: campoPasta; Layout.fillWidth: true; text: "Pasta Automática (Downloads / Videos / Music...)" }
                         Label { text: "Referenciador:" }
                         TextField { id: campoReferer; Layout.fillWidth: true; placeholderText: "Opcional" }
                         Label { text: "Status:" }

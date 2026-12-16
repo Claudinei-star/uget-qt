@@ -1,3 +1,5 @@
+import os
+os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Fusion")
 import sys, os, json, argparse, subprocess, shutil
 from PyQt6.QtWidgets import QApplication, QSystemTrayIcon, QMenu, QMessageBox
 from PyQt6.QtGui import QIcon, QAction
