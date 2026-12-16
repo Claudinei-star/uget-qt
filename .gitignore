@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.deb
+*.exe
+*.zip
+/icon300.png
+/screenshot-1280x800.png
+/promo-440x280.png
+build/
+dist/
+*.spec
