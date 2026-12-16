@@ -116,7 +116,7 @@ class Aria2Backend(QObject):
         payload = {"jsonrpc": "2.0", "id": "ugetqt", "method": method, "params": params or []}
         req = urllib.request.Request(self.rpc_url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=2) as resp: return json.loads(resp.read().decode("utf-8")).get("result")
+            with urllib.request.urlopen(req, timeout=0.3) as resp: return json.loads(resp.read().decode("utf-8")).get("result")
         except Exception: return None
 
     def descobrir_nome_real(self, url, cookie="", ua=""):
