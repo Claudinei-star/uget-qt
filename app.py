@@ -1,3 +1,4 @@
+from PyQt6.QtQuick import QQuickWindow, QSGRendererInterface
 import os
 os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Fusion")
 import sys, os, json, argparse, subprocess, shutil
